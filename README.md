@@ -14,7 +14,11 @@ target:
   relation: rel-s48-10         # 説明する関係（改正）。版なら revision
 notes:
 - kind: headline               # 一言
-  text: 国民の祝日が日曜日に当たるとき、その翌日を休日にした（振替休日）。
+  text: 国民の祝日が日曜日に当たるとき、その翌日を休日にした（いわゆる「振替休日」）。
+  sources:                     # 通称を示すので出典を付ける
+  - title: 内閣府「国民の祝日」について（2026年12月5日閲覧）
+    uri: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+    locator: 国民の祝日に関する法律第３条第２項に規定する休日（例）「いわゆる「振替休日」と呼ばれる休日です。」
 - kind: reason                 # なぜ変わったか
   text: 提案者は、…と説明した。
   sources:
@@ -40,7 +44,7 @@ notes:
 - 「いわゆる」を含む一言に出典があること
 - `target` の Record が[登録台帳](https://github.com/law-of-japan/loj-registry)にあり、その法令リポジトリの `history.yaml` に、指す関係（または版）があること
 
-一言が変更の一覧と食い違わないこと、出典が説明を裏付けることは、レビューで確かめます。
+一言が変更の一覧と食い違わないこと、出典が説明を裏付けること、通称に「いわゆる」が付いていることは、レビューで確かめます。
 
 ```sh
 pip install pyyaml jsonschema

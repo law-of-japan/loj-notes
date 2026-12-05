@@ -42,7 +42,8 @@ def main() -> int:
         if path.parent.name != t.get("record") or path.stem != name:
             errors.append(f"{rel}: place it at notes/{t.get('record')}/{name}.yaml")
         for n in data.get("notes", []):
-            if isinstance(n, dict) and n.get("kind") == "headline" and "いわゆる" in n.get("text", "") and not n.get("sources"):
+            if (isinstance(n, dict) and n.get("kind") == "headline" and isinstance(n.get("text"), str)
+                    and "いわゆる" in n["text"] and not n.get("sources")):
                 errors.append(f"{rel}: a headline with a popular name (いわゆる) needs sources")
         kinds = [n.get("kind") for n in data.get("notes", []) if isinstance(n, dict)]
         for k in set(kinds):
