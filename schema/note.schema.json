@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "loj-notes: one file of notes about one relation or revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "notes"],
+  "properties": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record"],
+      "properties": {
+        "record": {"type": "string", "pattern": "^[0-9A-Za-z][0-9A-Za-z-]*$"},
+        "relation": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
+        "revision": {"type": "string", "pattern": "^[0-9a-hjkmnp-tv-z]{8}$"}
+      },
+      "oneOf": [{"required": ["relation"]}, {"required": ["revision"]}]
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "text"],
+        "properties": {
+          "kind": {"enum": ["headline", "reason"]},
+          "text": {"type": "string", "minLength": 1},
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "uri", "locator"],
+              "properties": {
+                "title": {"type": "string", "minLength": 1},
+                "uri": {"type": "string", "pattern": "^https://"},
+                "locator": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        },
+        "if": {"properties": {"kind": {"const": "reason"}}},
+        "then": {"required": ["sources"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: law-of-japan/loj-registry
+          path: _registry
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Check out the law repositories the notes point at
+        run: |
+          mkdir -p _laws
+          for d in notes/*/; do
+            id=$(basename "$d")
+            loc=$(python -c "import yaml,sys;r=yaml.safe_load(open('_registry/records/$id.yaml'));print((r.get('repository') or {}).get('location',''))" 2>/dev/null || true)
+            [ -n "$loc" ] && git clone --depth 1 "https://$loc" "_laws/$id"
+          done
+      - run: python scripts/check.py --registry _registry --laws _laws
