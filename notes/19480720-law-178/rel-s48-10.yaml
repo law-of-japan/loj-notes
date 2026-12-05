@@ -3,7 +3,11 @@ target:
   relation: rel-s48-10
 notes:
 - kind: headline
-  text: 国民の祝日が日曜日に当たるとき、その翌日を休日にした。
+  text: 国民の祝日が日曜日に当たるとき、その翌日を休日にした（いわゆる「振替休日」）。
+  sources:
+  - title: 内閣府「国民の祝日」について（2026年12月5日閲覧）
+    uri: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html
+    locator: 国民の祝日に関する法律第３条第２項に規定する休日（例）「いわゆる「振替休日」と呼ばれる休日です。」
 - kind: reason
   text: 提案者は、祝日と日曜日が重なっても、それぞれを平常の勤務を離れた日として確保するためと説明した。生活にゆとりある余暇を求める声の高まりと、祝日が日曜日と重なると翌日を休日にする諸外国の例を挙げている。
   sources:

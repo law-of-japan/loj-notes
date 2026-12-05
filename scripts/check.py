@@ -2,7 +2,7 @@
 
 1. 各ファイルが schema/note.schema.json に合う。
 2. ファイルの置き場所が notes/<record>/<relation または revision>.yaml である。
-3. 一つのファイルに、同じ kind の説明が二つない。
+3. 一つのファイルに、同じ kind の説明が二つない。「いわゆる」を含む一言（通称）に出典がある。
 4. --registry と --laws を与えたとき、target の record が登録台帳にあり、その法令リポジトリの
    history.yaml に target の relation（または revision）がある。
 
@@ -41,6 +41,9 @@ def main() -> int:
         name = t.get("relation") or t.get("revision")
         if path.parent.name != t.get("record") or path.stem != name:
             errors.append(f"{rel}: place it at notes/{t.get('record')}/{name}.yaml")
+        for n in data.get("notes", []):
+            if isinstance(n, dict) and n.get("kind") == "headline" and "いわゆる" in n.get("text", "") and not n.get("sources"):
+                errors.append(f"{rel}: a headline with a popular name (いわゆる) needs sources")
         kinds = [n.get("kind") for n in data.get("notes", []) if isinstance(n, dict)]
         for k in set(kinds):
             if kinds.count(k) > 1:
