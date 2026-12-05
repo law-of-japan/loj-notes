@@ -22,9 +22,12 @@ jobs:
       - name: Check out the law repositories the notes point at
         run: |
           mkdir -p _laws
+          shopt -s nullglob
           for d in notes/*/; do
             id=$(basename "$d")
-            loc=$(python -c "import yaml,sys;r=yaml.safe_load(open('_registry/records/$id.yaml'));print((r.get('repository') or {}).get('location',''))" 2>/dev/null || true)
-            [ -n "$loc" ] && git clone --depth 1 "https://$loc" "_laws/$id"
+            loc=$(python -c "import yaml;r=yaml.safe_load(open('_registry/records/$id.yaml'));print((r.get('repository') or {}).get('location',''))" 2>/dev/null || true)
+            if [ -n "$loc" ]; then
+              git clone --depth 1 "https://$loc" "_laws/$id"
+            fi
           done
       - run: python scripts/check.py --registry _registry --laws _laws
