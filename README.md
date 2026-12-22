@@ -44,10 +44,16 @@ notes:
 - 「いわゆる」を含む一言に出典があること
 - `target` の Record が[登録台帳](https://github.com/law-of-japan/loj-registry)にあり、その法令リポジトリの `history.yaml` に、指す関係（または版）があること
 
+最後の検査は、登録台帳と `history.yaml` を直接読みます。その形が仕様に合うことは確かめず、検査器（[loj-validator](https://github.com/law-of-japan/loj-validator)）の検査に合格していることを前提とします。そのためCIでは、`check.py` の前に、登録台帳の検査（`registry`）と、説明が指す法令リポジトリの履歴の構造の検査（`historyStructure`）を実行します。
+
+正本が不合格（終了コード1）でも未完了（終了コード3）でも、CIは失敗します。`Validate …(canonical data)` の手順で失敗したときは、説明の誤りではなく正本の側の問題なので、このリポジトリでは直さず、登録台帳または法令リポジトリで直します。正本が仕様の新しい版に移って未完了になったときは、[check.yml](.github/workflows/check.yml) の `VALIDATOR_VERSION` と `VALIDATOR_SHA256` を、対応する[リリース](https://github.com/law-of-japan/loj-validator/releases)の値（Linux x86_64）に一緒に更新します。
+
 一言が変更の一覧と食い違わないこと、出典が説明を裏付けること、通称に「いわゆる」が付いていることは、レビューで確かめます。
 
 ```sh
 pip install pyyaml jsonschema
+loj-validator check <loj-registryのclone> --check registry --registration-space law-of-japan
+loj-validator check <説明が指す法令リポジトリ> --category historyStructure
 python scripts/check.py --registry <loj-registryのclone> --laws <法令リポジトリをRecord IDの名前で置いたディレクトリ>
 ```
 
