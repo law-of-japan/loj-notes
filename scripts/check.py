@@ -8,8 +8,11 @@
 
     python scripts/check.py [--registry DIR --laws DIR]
 
---laws は、法令リポジトリを Record ID の名前で置いたディレクトリ。一言が機械の変更一覧と
-食い違わないこと、出典が説明を裏付けることは、検査せずレビューで確かめる。
+--laws は、法令リポジトリを Record ID の名前で置いたディレクトリ。4 は、登録台帳と history.yaml が
+検査器（loj-validator）の検査に合格していることを前提とし、その形は検査しない。CI では先に検査器を
+実行する（README.md の「検査」）。
+
+一言が機械の変更一覧と食い違わないこと、出典が説明を裏付けることは、検査せずレビューで確かめる。
 """
 import argparse
 import json
